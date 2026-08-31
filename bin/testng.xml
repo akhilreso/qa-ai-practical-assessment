@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Suite" parallel="classes" thread-count="5"
+	configfailurepolicy="continue">
+
+	<listeners>
+
+		<listener
+			class-name="com.argenx.WebAutomation.listeners.MyProjectListener" />
+		<listener
+			class-name="com.argenx.WebAutomation.listeners.TestSuiteModifier" />
+		<listener
+			class-name="com.argnex.WebAutomation.TestRail.TestRailListener" />
+		<listener class-name="com.argenx.WebAutomation.listeners.RetryListener" />
+
+
+	</listeners>
+
+
+	<parameter name="browser" value="" />
+	<!--<parameter name="Environment" value="uat" />-->
+	<parameter name="Environment" value="prod" />
+	<parameter name="testingType" value="sanity" />
+	<parameter name="EmailSend" value="no"></parameter>
+	<parameter name="Platform" value="Windows 10" />
+	<parameter name="BrowserVersion" value="121" />
+	<!-- Give true or false To run on browserstack kep it true -->
+	<parameter name="isBrowserStack" value=" ${isBrowserStack}" />
+
+	<parameter name="healeniumActive" value="false" />
+	<parameter name="RunInHeadless" value="false" />
+
+
+	<!--<parameter name="testingType" value="${TestingType}" />
+	<parameter name="Environment" value="${Environment}" />
+	<parameter name="browser" value="${browser}" />
+	<parameter name="EmailSend" value="${EmailSend}"></parameter>
+	<parameter name="isLambda" value="${isLambda}"></parameter> -->
+
+
+	<test name="Test Chrome">
+		<parameter name="packageName" value="Running on chrome" />
+
+		<parameter name="gridBrowser" value="chrome" />
+		<!-- <parameter name="Platform" value="Windows 10" />-->
+		<parameter name="BrowserVersion" value="121" />
+
+
+		<groups>
+			<run>
+				<!--<include name="regression" />-->
+				<include name="sanity" />
+				<!--<include name="${TestingType}" />-->
+			</run>
+		</groups>
+		<classes>
+
+
+			<class
+				name="com.argenx.percyVisual.test.PercyVisualComparisonMGUnitedVideoHubTest" />
+			<class
+				name="com.argenx.percyVisual.test.ScreenComparisonFromStageToProdForVYVGARTCIDPHowVYVGARTHytruloWorks" />
+
+			<class
+				name="com.argenx.percyVisual.test.VyvgartDotcomWhichBranchesInto_VyvgartgMGandVyvgartCIDP" />
+
+			<class
+				name="com.argenx.percyVisual.test.VYVGARTCIDPDownloadableResources" />
+			<class
+				name="com.argenx.percyVisual.test.MG_United_With_A_Spanish_version" />
+
+
+			<class
+				name="com.argenx.WebAutomation.percyUtil.OpenLocalFileWithSelenium" />
+
+
+			<class
+				name="com.argenx.WebAutomation.NonBrowserTest.Crawler" />
+
+			<class
+				name="com.argenx.WebAutomation.Funcationaltests.VYVGARTmGADLQuizTest" />
+
+
+		</classes>
+	</test>
+</suite> <!--
+Suite -->

@@ -1,0 +1,31 @@
+node_modules/
+test-results/
+.env
+.DS_Store
+
+# Keep only the curated final HTML report in evidence.
+evidence/playwright-report/*
+!evidence/playwright-report/.gitkeep
+!evidence/playwright-report/index.html
+!evidence/playwright-report/data/
+
+# Failure artifacts are transient unless intentionally copied to evidence/screenshots.
+blob-report/
+playwright/.cache/
+
+# Build output
+target/
+
+# Credentials / secrets
+tokens/
+*.class
+
+# Logs
+*.log
+
+# Credentials
+bin/tokens/
+tokens/
+target/
+bin/tokens/
+bin/tokens/
