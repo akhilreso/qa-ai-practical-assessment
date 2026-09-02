@@ -1,0 +1,27 @@
+{
+  "name": "toolshop-qa-automation",
+  "version": "1.0.0",
+  "description": "Toolshop QA automation — Playwright TypeScript (assessment scope)",
+  "scripts": {
+    "test": "playwright test",
+    "test:e2e": "playwright test",
+    "test:api": "playwright test --config=playwright.api.config.ts",
+    "test:smoke": "playwright test --grep @smoke && playwright test --config=playwright.api.config.ts --grep @smoke",
+    "test:regression": "playwright test --grep @regression && playwright test --config=playwright.api.config.ts --grep @regression",
+    "report": "playwright show-report ../reports/html",
+    "report:allure": "node scripts/generate-allure-report.js",
+    "typecheck": "tsc --noEmit",
+    "install:browsers": "playwright install chromium"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.10.0",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "allure-commandline": "^2.43.0",
+    "allure-playwright": "^3.0.5",
+    "dotenv": "^16.4.7",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "toolshop-qa-framework",
+  "version": "1.0.0",
+  "private": true,
+  "description": "QA AI Capability Exercise — Toolshop automation workspace",
+  "scripts": {
+    "test:e2e": "npm run test:e2e --prefix automation",
+    "test:api": "npm run test:api --prefix automation",
+    "test:smoke": "npm run test:smoke --prefix automation",
+    "test:regression": "npm run test:regression --prefix automation",
+    "report:allure": "npm run report:allure --prefix automation"
+  }
+}

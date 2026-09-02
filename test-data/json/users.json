@@ -1,0 +1,11 @@
+{
+  "validUser": {
+    "username": "testuser",
+    "password": "Test@123456",
+    "email": "qa.automation@test.com"
+  },
+  "apiUser": {
+    "username": "johnd",
+    "password": "m38rmF$"
+  }
+}

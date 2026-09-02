@@ -1,0 +1,90 @@
+[
+  {
+    "testCaseId": "TC-UI-001",
+    "module": "Authentication",
+    "feature": "Registration",
+    "title": "Register new user with valid details",
+    "priority": "Critical",
+    "tags": ["registration", "@smoke"],
+    "smoke": true,
+    "regression": false,
+    "automationMapping": "TC-E2E-003"
+  },
+  {
+    "testCaseId": "TC-UI-002",
+    "module": "Authentication",
+    "feature": "Login",
+    "title": "Login with registered credentials",
+    "priority": "Critical",
+    "tags": ["login", "@smoke"],
+    "smoke": true,
+    "regression": false,
+    "automationMapping": "TC-E2E-002"
+  },
+  {
+    "testCaseId": "TC-UI-003",
+    "module": "Account",
+    "feature": "Profile",
+    "title": "Verify profile shows registered user details",
+    "priority": "High",
+    "tags": ["profile", "@smoke"],
+    "smoke": true,
+    "regression": false,
+    "automationMapping": "TC-E2E-003"
+  },
+  {
+    "testCaseId": "TC-UI-004",
+    "module": "Checkout",
+    "feature": "E2E Purchase",
+    "title": "Complete COD checkout with payment validation then invoice confirmation",
+    "priority": "Critical",
+    "tags": ["checkout", "cod", "invoice", "@smoke"],
+    "smoke": true,
+    "regression": false,
+    "automationMapping": "TC-E2E-001"
+  },
+  {
+    "testCaseId": "TC-UI-005",
+    "module": "Invoices",
+    "feature": "My Invoices",
+    "title": "View generated invoice in My Invoices",
+    "priority": "High",
+    "tags": ["invoice", "@regression"],
+    "smoke": false,
+    "regression": true,
+    "automationMapping": "TC-E2E-001"
+  },
+  {
+    "testCaseId": "TC-UI-006",
+    "module": "Authentication",
+    "feature": "Login Negative",
+    "title": "Login with invalid password",
+    "priority": "Medium",
+    "tags": ["login", "negative", "@regression"],
+    "smoke": false,
+    "regression": true,
+    "automationMapping": null
+  },
+  {
+    "testCaseId": "TC-API-001",
+    "module": "API",
+    "feature": "Auth and Cart",
+    "title": "API register login token and create cart",
+    "priority": "Critical",
+    "tags": ["api", "auth", "cart", "@smoke"],
+    "smoke": true,
+    "regression": false,
+    "automationMapping": "API-AUTH-001, API-CART-001"
+  },
+  {
+    "testCaseId": "TC-API-002",
+    "module": "API",
+    "feature": "Invoice",
+    "title": "API product add cart validate payment and generate invoice",
+    "priority": "Critical",
+    "tags": ["api", "invoice", "@regression"],
+    "smoke": false,
+    "regression": true,
+    "automationMapping": "API-E2E-001"
+  }
+]

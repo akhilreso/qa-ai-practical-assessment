@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "cart.schema.json",
+  "title": "Cart",
+  "type": "object",
+  "required": ["id"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "products": {
+      "type": "array",
+      "items": { "$ref": "cart-item.schema.json" }
+    },
+    "cart_items": {
+      "type": "array"
+    }
+  }
+}

@@ -1,31 +1,33 @@
 node_modules/
 test-results/
 .env
+.env.local
 .DS_Store
 
-# Keep only the curated final HTML report in evidence.
+# Playwright and Allure runtime output
+blob-report/
+playwright/.cache/
+playwright-report/
+reports/html/
+reports/allure/
+reports/allure-results/
+reports/junit/
+reports/logs/
+reports/execution-summary.json
+logs/
+screenshots/*.png
+screenshots/*.jpg
+
+# Keep curated assessment evidence only
 evidence/playwright-report/*
 !evidence/playwright-report/.gitkeep
 !evidence/playwright-report/index.html
 !evidence/playwright-report/data/
 
-# Failure artifacts are transient unless intentionally copied to evidence/screenshots.
-blob-report/
-playwright/.cache/
-
 # Build output
 target/
+*.class
 
 # Credentials / secrets
 tokens/
-*.class
-
-# Logs
-*.log
-
-# Credentials
-bin/tokens/
-tokens/
-target/
-bin/tokens/
 bin/tokens/

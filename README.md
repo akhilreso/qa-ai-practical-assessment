@@ -1,128 +1,80 @@
-# Argenx Selenium Automation Framework
+# Toolshop QA Automation — Assessment Submission
 
-This project is a **Selenium-based automation framework** designed for robust, scalable, and maintainable test execution. It supports multiple browsers, dynamic test configuration, and integration with tools **BrowserStack**.
+Playwright + TypeScript automation for the [QA AI Capability Exercise](https://practicesoftwaretesting.com).
+
+| Tier | Count | Location |
+|------|-------|----------|
+| Manual | 8 | `FunctionalTestCase.csv`, `manual-test-suite/` |
+| UI E2E | 6 | `automation/src/tests/e2e/purchase-flow.spec.ts` |
+| API | 8 | `automation/src/tests/api/toolshop-lifecycle.spec.ts` |
+
+**SUT:** UI `https://practicesoftwaretesting.com` · API `https://api.practicesoftwaretesting.com`
 
 ---
 
-## Features
-- **Multi-Browser Support**: Chrome, Firefox, Edge, and Safari for both local and remote execution.
-- **Dynamic Test Execution**: Control test execution via a CSV configuration file.
-- **Parallel Execution**: Leverage TestNG for parallel test execution.
-- **BrowserStack Integration**: Execute tests on a cloud-based Selenium Grid.
-- **Custom Reports**: Generate detailed execution reports.
-- **Per-Test Browser Configuration**: Run individual tests on specific browsers (Chrome, Edge, Firefox, Safari) as defined in the CSV file.
+## Quick start
+
+```bash
+cd automation
+npm ci
+cp .env.example .env
+npx playwright install chromium
+npm run test:smoke
+```
+
+| Command | What it runs |
+|---------|----------------|
+| `npm run test:e2e` | All 6 UI tests |
+| `npm run test:api` | All 8 API tests |
+| `npm run test:smoke` | Smoke-tagged UI + API |
+| `npm run test:regression` | Regression-tagged UI + API |
+| `npm run report:allure` | Generate Allure from last run |
+
+Reports (local, gitignored): `reports/html/`, `reports/allure/`, `reports/junit/`  
+Committed evidence: `evidence/reports/index.html`, `ui-playwright-report.html`, and `api-playwright-report.html`
+
+---
+
+## Repository layout
+
+```
+QA-Automation-Framework/
+├── automation/           # Playwright framework (UI + API)
+├── manual-test-suite/    # 8 manual test cases
+├── ai-prompts/           # AI prompt history (assessment)
+├── planning/             # RTM, debugging log, review/reflection
+├── evidence/             # Passing Playwright HTML reports and summary
+├── project-info.md       # Part A AI workflow
+├── requirements-and-planning.md
+└── FunctionalTestCase.csv
+```
+
+---
+
+## Assessment deliverables
+
+- **AC1 UI:** Register, login, profile/session, invalid login → `TC-E2E-002`, `TC-E2E-003`, `TC-E2E-006`
+- **AC2 UI:** Cart, COD, payment validation then invoice Confirm → `TC-E2E-001`
+- **AC1 API:** Login, token, current user, cart → `API-AUTH-*`, `API-CART-001`
+- **AC2 API:** Products, cart, invoice (`billing_country: TG`) → `API-E2E-001`
+
+See `planning/requirement-traceability-matrix.md` for full mapping.
 
 ---
 
 ## Prerequisites
-1. **Java**: Version 18 or above.
-2. **Maven**: For dependency management and test execution.
-3. **Browsers**: Latest versions of Chrome, Firefox, Edge, and Safari.
-4. **WebDriverManager**: Automatically handles browser driver binaries.
 
----
+- Node.js 20+
+- Network access to Toolshop UI and API
 
-## Folder Structure
-```
-src/
-├── main/
-│   ├── java/
-│   │   ├── com/argenx/WebAutomation/base/        # Core framework classes
-│   │   ├── com/argenx/WebAutomation/seleniumUtils/ # Selenium utilities
-│   │   └── com/argenx/WebAutomation/utillib/     # Utility classes
-│
-│      
-├── test/
-│   ├── java/
-│   │   └── com/argenx/WebAutomation/tests/       # Test classes
-resources/
-├── testng.xml                                    # TestNG configuration
-├── TestExecutionFlags.csv                        # Test execution flags
-pom.xml                                           # Maven configuration
-README.md                                         # Project documentation
-```
+## Design and evidence
 
----
+- Page/component objects: `automation/src/pages/`, `automation/src/components/`
+- API clients and fixtures: `automation/src/api/`
+- Test data: `test-data-strategy.md`
+- Requirements and risks: `requirements-and-planning.md`
+- Traceability: `planning/requirement-traceability-matrix.md`
+- AI history: `ai-prompts/`
+- Open passing reports: `evidence/reports/index.html`
 
-## Test Configuration
-### Command-Line Arguments
-- `-Dbrowser`: Specify the browser for execution (`chrome`, `firefox`, `edge`, `safari`).
-- `-DEnvironment`: Target environment (e.g., `prod`, `staging`).
-- `-DtestingType`: Type of tests to execute (`sanity`, `regression`).
-- `-DEmailSend`: Enable/disable email reporting (`yes`/`no`).
-- `-DisBrowserStack`: Use BrowserStack for execution (`true`/`false`).
-- `-DhealeniumActive`: Enable Healenium self-healing (`true`/`false`).
-- `-DgridBrowser`: Specify browser for remote grid execution.
-- `-DPlatform`: Platform for execution (e.g., `"Windows 10"`, `"macOS Ventura"`).
-- `-DBrowserVersion`: Browser version (e.g., `121`).
-
----
-
-## Running Tests
-
-### Basic Maven Command
-```bash
-mvn clean test -Dsurefire.suiteXmlFiles=testng.xml -Dbrowser=chrome -DEnvironment=prod -DtestingType=sanity -DEmailSend=no -DisBrowserStack=false -DhealeniumActive=false -DgridBrowser=chrome -DPlatform="Windows 10" -DBrowserVersion=121
-```
-
-### Example Commands
-#### Run Sanity Tests on Chrome
-```bash
-mvn clean test -Dsurefire.suiteXmlFiles=testng.xml -Dbrowser=chrome -DEnvironment=prod -DtestingType=sanity
-```
-
-#### Run Regression Tests on Firefox
-```bash
-mvn clean test -Dsurefire.suiteXmlFiles=testng.xml -Dbrowser=firefox -DEnvironment=staging -DtestingType=regression
-```
-
-#### Execute Tests on Safari
-```bash
-mvn clean test -Dsurefire.suiteXmlFiles=testng.xml -Dbrowser=safari -DEnvironment=prod
-```
-
-#### Execute Tests on BrowserStack
-```bash
-mvn clean test -Dsurefire.suiteXmlFiles=testng.xml -DisBrowserStack=true -Dbrowser=chrome -DEnvironment=prod
-```
-
----
-
-## CSV Configuration File
-**File Name**: `TestExecutionFlags.csv`
-
-### Sample Content
-```csv
-Test Case Name,Enabled (T/F),Run on Chrome,Run on Edge,Run on FireFox,Run on Safari,Number of Threads
-validateBrokenImages1,T,T,F,F,F,5
-
-```
-- **Test Case Name**: Name of the test method.
-- **Enabled (T/F)**: `T` for enabled, `F` for disabled.
-- **Run on Chrome/Edge/FireFox/Safari**: `T` to execute on that browser, `F` otherwise.
-- **Number ofThread**: Number of threads for parallel execution.
-
-### New Feature: Per-Test Browser Execution
-Each test can be configured to run on specific browsers as defined in the CSV file. For example:
-- If `Run on Chrome = T` and `Run on Edge = T`, the test will execute on both Chrome and Edge.
-- If all browser flags are `F`, the test defaults to run on Chrome.
-
----
-
-## Browser Support
-- **Chrome**: Fully supported with the latest Selenium and WebDriverManager.
-- **Firefox**: Configured with `FirefoxOptions` for local and remote execution.
-- **Edge**: Configured with `EdgeOptions` for local and remote execution.
-- **Safari**: Configured with `SafariOptions` for local execution on macOS.
-
----
-
-## Reporting
-- Detailed execution reports are generated after each run.
-- Integrate with email reporting by setting `-DEmailSend=yes`.
-
----
-
-## Author
-- **Name**: Akhilesh Kumar
-
+The target is a shared public environment. Tests use unique UI users, runtime product/cart IDs, bounded waits, and no global reset. Private values belong only in `automation/.env`, which is ignored.

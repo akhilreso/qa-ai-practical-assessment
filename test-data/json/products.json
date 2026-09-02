@@ -1,0 +1,7 @@
+[
+  { "name": "Samsung galaxy s6", "category": "Phones", "expectedPrice": "$360" },
+  { "name": "Nexus 6", "category": "Phones", "expectedPrice": "$650" },
+  { "name": "MacBook air", "category": "Laptops", "expectedPrice": "$700" },
+  { "name": "Dell i7 8gb", "category": "Laptops", "expectedPrice": "$790" },
+  { "name": "Apple monitor 24", "category": "Monitors", "expectedPrice": "$400" }
+]

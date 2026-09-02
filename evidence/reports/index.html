@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toolshop QA — Test Execution Summary</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; }
+    h1 { font-size: 1.35rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #ddd; padding: 0.5rem 0.75rem; text-align: left; }
+    th { background: #f5f5f5; }
+    .pass { color: #0a7; font-weight: 600; }
+    ul { padding-left: 1.25rem; }
+  </style>
+</head>
+<body>
+  <h1>Toolshop QA — Execution Evidence</h1>
+  <p><strong>SUT:</strong> practicesoftwaretesting.com · api.practicesoftwaretesting.com</p>
+  <p><strong>Executed:</strong> 2026-09-02</p>
+
+  <h2>Test counts</h2>
+  <table>
+    <tr><th>Tier</th><th>Count</th></tr>
+    <tr><td>Manual</td><td>8</td></tr>
+    <tr><td>UI E2E</td><td>6</td></tr>
+    <tr><td>API</td><td>8</td></tr>
+  </table>
+
+  <h2>Results</h2>
+  <table>
+    <tr><th>Suite</th><th>Passed</th><th>Status</th></tr>
+    <tr><td>Full UI</td><td>6 / 6</td><td class="pass">PASS</td></tr>
+    <tr><td>Full API</td><td>8 / 8</td><td class="pass">PASS</td></tr>
+  </table>
+
+  <h2>Playwright HTML reports</h2>
+  <ul>
+    <li><a href="ui-playwright-report.html">UI report — 6 passed</a></li>
+    <li><a href="api-playwright-report.html">API report — 8 passed</a></li>
+  </ul>
+
+  <h2>Run commands</h2>
+  <ul>
+    <li><code>cd automation && npm run test:e2e</code></li>
+    <li><code>cd automation && npm run test:api</code></li>
+    <li><code>cd automation && npm run test:smoke</code></li>
+    <li><code>cd automation && npm run report</code> (local Playwright HTML)</li>
+    <li><code>cd automation && npm run report:allure</code> (local Allure HTML)</li>
+  </ul>
+</body>
+</html>

@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Playwright artifacts
+test-results/
+playwright-report/
+blob-report/
+allure-results/
+playwright/.cache/
+trace.zip
+
+# Reports (generated)
+../reports/allure/
+../reports/allure-results/
+../reports/html/
+../reports/junit/
+../reports/logs/
+../reports/execution-summary.json
+
+# Logs & screenshots (generated)
+../logs/*.log
+../screenshots/*.png
+../screenshots/*.jpg
+
+# Coverage
+coverage/
+.nyc_output/
+
+# OS & IDE
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~

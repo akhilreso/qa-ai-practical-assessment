@@ -1,0 +1,5 @@
+username,password,expectedResult,tags
+testuser,Test@123456,success,smoke
+invalid_user,wrongpass,failure,negative
+,Test@123456,failure,negative
+testuser,,failure,negative
